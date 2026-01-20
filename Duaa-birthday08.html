@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Duaa</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ===================== GLOBAL STYLES ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(180deg, #faf7ff, #f4ecff);
+  overflow: hidden;
+  font-family: 'Playfair Display', serif;
+  color: #6a4c93;
+}
+
+/* Dreamy glow overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(200,170,255,0.25), transparent 60%);
+  pointer-events: none;
+}
+
+/* ===================== BALLOONS ===================== */
+.balloon {
+  position: absolute;
+  width: 70px;
+  height: 90px;
+  border-radius: 50%;
+  opacity: 0.35;
+  animation: floatY 6s ease-in-out infinite, driftX 14s ease-in-out infinite;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  width: 2px;
+  height: 30px;
+  background: rgba(120, 90, 160, 0.3);
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes driftX {
+  0% { margin-left: 0; }
+  50% { margin-left: 40px; }
+  100% { margin-left: 0; }
+}
+
+/* ===================== TEXT SECTIONS ===================== */
+.top-text {
+  position: absolute;
+  top: 6%;
+  width: 100%;
+  text-align: center;
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: #7b4dbd;
+  opacity: 0;
+  animation: fadeGlow 2.5s ease forwards;
+}
+
+@keyframes fadeGlow {
+  to {
+    opacity: 1;
+    text-shadow: 0 0 18px rgba(160, 120, 255, 0.6);
+  }
+}
+
+.message {
+  position: absolute;
+  top: 35%;
+  width: 100%;
+  padding: 0 20px;
+  text-align: center;
+  font-size: clamp(1rem, 3.8vw, 1.3rem);
+  line-height: 1.8;
+  opacity: 0;
+  animation: slideFade 3s ease forwards;
+  animation-delay: 1.2s;
+}
+
+@keyframes slideFade {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===================== HEARTS & SPARKLES ===================== */
+.heart {
+  position: absolute;
+  font-size: 14px;
+  color: rgba(180, 130, 255, 0.5);
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 600px) {
+  .balloon {
+    width: 55px;
+    height: 70px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===================== BALLOONS ===================== -->
+<div class="balloon" style="left:5%; top:60%; background:#d7b8ff;"></div>
+<div class="balloon" style="left:15%; top:20%; background:#caa3ff;"></div>
+<div class="balloon" style="left:75%; top:30%; background:#e2cfff;"></div>
+<div class="balloon" style="left:85%; top:65%; background:#b68cff;"></div>
+<div class="balloon" style="left:45%; top:15%; background:#dbc7ff;"></div>
+
+<!-- ===================== TEXT ===================== -->
+<div class="top-text">
+  Happy Birthday Duaa 💜🎉
+</div>
+
+<div class="message">
+  Happy Birthday, my love ❤️<br>
+  Happy Birthday to Duaa, my beautiful Zazu, my sweet Olly,<br>
+  my forever Mrs. Bunny 🐰<br><br>
+
+  Today isn’t just your birthday… it’s one of the most special days<br>
+  of my life, because you were born.<br>
+  The world became brighter the moment you came into it,<br>
+  and my life changed the moment you came into mine.
+</div>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+/* Floating hearts generator */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💜";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "-20px";
+  heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
